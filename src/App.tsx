@@ -42,7 +42,7 @@ function App() {
             onRechercheChange={setRecherche}
             onCategorieChange={setCategorie}
           />
-          <Catalogue produits={produitsAffiches} onAjouter={ajouter} />
+          <Catalogue produits={produitsAffiches} panier={panier} onAjouter={ajouter} />
         </section>
         <Panier lignes={panier} onRetirer={retirer} onChangerQuantite={modifierQuantite} />
       </main>
