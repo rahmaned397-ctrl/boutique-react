@@ -82,4 +82,17 @@ button:disabled {
   }
 }
 
-.panier li button { margin-left: 6px; }
+.panier li button {
+  margin-left: 6px;
+}
+
+.badge {
+  display: inline-block;
+  min-width: 24px;
+  margin-left: 8px;
+  padding: 2px 6px;
+  border-radius: 12px;
+  background: #e5484d;
+  color: white;
+  text-align: center;
+}
