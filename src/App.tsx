@@ -5,12 +5,14 @@ import { Catalogue } from "./components/Catalogue.tsx";
 import { Panier } from "./components/Panier.tsx";
 import { catalogue } from "./catalogue.ts";
 import { ajouterAuPanier, changerQuantite, nombreArticles, retirerDuPanier } from "./panier.ts";
-import type { LignePanier, Produit } from "./types.ts";
+import { trierProduits } from "./outils.ts";
+import type { LignePanier, Produit, Tri } from "./types.ts";
 
 function App() {
   const [panier, setPanier] = useState<LignePanier[]>([]);
   const [recherche, setRecherche] = useState("");
   const [categorie, setCategorie] = useState("toutes");
+  const [tri, setTri] = useState<Tri>("aucun");
 
   function ajouter(produit: Produit): void {
     setPanier(ajouterAuPanier(panier, produit));
@@ -30,6 +32,7 @@ function App() {
     const bonNom = p.nom.toLowerCase().includes(texte);
     return bonneCategorie && bonNom;
   });
+  const produitsTries = trierProduits(produitsAffiches, tri);
 
   return (
     <>
@@ -39,10 +42,12 @@ function App() {
           <BarreFiltres
             recherche={recherche}
             categorie={categorie}
+            tri={tri}
+            onTriChange={setTri}
             onRechercheChange={setRecherche}
             onCategorieChange={setCategorie}
           />
-          <Catalogue produits={produitsAffiches} panier={panier} onAjouter={ajouter} />
+          <Catalogue produits={produitsTries} panier={panier} onAjouter={ajouter} />
         </section>
         <Panier lignes={panier} onRetirer={retirer} onChangerQuantite={modifierQuantite} />
       </main>
