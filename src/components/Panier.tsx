@@ -5,9 +5,10 @@ import type { LignePanier } from "../types.ts";
 type PanierProps = {
     lignes: LignePanier[];
     onRetirer: (idProduit: number) => void;
+    onChangerQuantite: (idProduit: number, quantite: number) => void;
 };
 
-export function Panier({ lignes, onRetirer }: PanierProps) {
+export function Panier({ lignes, onRetirer, onChangerQuantite }: PanierProps) {
     return (
         <aside className="panier">
             <h2>Mon panier</h2>
@@ -15,7 +16,18 @@ export function Panier({ lignes, onRetirer }: PanierProps) {
             <ul>
                 {lignes.map((ligne) => (
                     <li key={ligne.produit.id}>
-                        {ligne.quantite} x {ligne.produit.nom} : {formatPrix(ligne.produit.prix * ligne.quantite)}
+                        <button type="button" onClick={() => onChangerQuantite(ligne.produit.id, ligne.quantite - 1)}>
+                            -
+                        </button>
+                        {" "}{ligne.quantite}
+                        <button
+                            type="button"
+                            disabled={ligne.quantite >= ligne.produit.stock}
+                            onClick={() => onChangerQuantite(ligne.produit.id, ligne.quantite + 1)}
+                        >
+                            +
+                        </button>
+                        {" "}{ligne.produit.nom} : {formatPrix(ligne.produit.prix * ligne.quantite)}
                         <button type="button" onClick={() => onRetirer(ligne.produit.id)}>
                             Retirer
                         </button>

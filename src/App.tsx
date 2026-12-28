@@ -4,7 +4,7 @@ import { Entete } from "./components/Entete.tsx";
 import { Catalogue } from "./components/Catalogue.tsx";
 import { Panier } from "./components/Panier.tsx";
 import { catalogue } from "./catalogue.ts";
-import { ajouterAuPanier, nombreArticles, retirerDuPanier } from "./panier.ts";
+import { ajouterAuPanier, changerQuantite, nombreArticles, retirerDuPanier } from "./panier.ts";
 import type { LignePanier, Produit } from "./types.ts";
 
 function App() {
@@ -18,6 +18,10 @@ function App() {
 
   function retirer(idProduit: number): void {
     setPanier(retirerDuPanier(panier, idProduit));
+  }
+
+  function modifierQuantite(idProduit: number, quantite: number): void {
+    setPanier(changerQuantite(panier, idProduit, quantite));
   }
 
   const texte = recherche.trim().toLowerCase();
@@ -40,7 +44,7 @@ function App() {
           />
           <Catalogue produits={produitsAffiches} onAjouter={ajouter} />
         </section>
-        <Panier lignes={panier} onRetirer={retirer} />
+        <Panier lignes={panier} onRetirer={retirer} onChangerQuantite={modifierQuantite} />
       </main>
     </>
   );
