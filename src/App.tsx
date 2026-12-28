@@ -26,6 +26,12 @@ function App() {
     setPanier(changerQuantite(panier, idProduit, quantite));
   }
 
+  function vider(): void {
+    if (window.confirm("Vider tout le panier ?")) {
+      setPanier([]);
+    }
+  }
+
   const texte = recherche.trim().toLowerCase();
   const produitsAffiches = catalogue.filter((p) => {
     const bonneCategorie = categorie === "toutes" || p.categorie === categorie;
@@ -49,7 +55,7 @@ function App() {
           />
           <Catalogue produits={produitsTries} panier={panier} onAjouter={ajouter} />
         </section>
-        <Panier lignes={panier} onRetirer={retirer} onChangerQuantite={modifierQuantite} />
+        <Panier lignes={panier} onRetirer={retirer} onChangerQuantite={modifierQuantite} onVider={vider} />
       </main>
     </>
   );

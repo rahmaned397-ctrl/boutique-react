@@ -3,12 +3,13 @@ import { totalPanier } from "../panier.ts";
 import type { LignePanier } from "../types.ts";
 
 type PanierProps = {
+    onVider: () => void;
     lignes: LignePanier[];
     onRetirer: (idProduit: number) => void;
     onChangerQuantite: (idProduit: number, quantite: number) => void;
 };
 
-export function Panier({ lignes, onRetirer, onChangerQuantite }: PanierProps) {
+export function Panier({ lignes, onRetirer, onChangerQuantite, onVider }: PanierProps) {
     return (
         <aside className="panier">
             <h2>Mon panier</h2>
@@ -37,6 +38,9 @@ export function Panier({ lignes, onRetirer, onChangerQuantite }: PanierProps) {
             <p className="total">
                 Total : <strong>{formatPrix(totalPanier(lignes))}</strong>
             </p>
+            <button type="button" disabled={lignes.length === 0} onClick={onVider}>
+                Vider le panier
+            </button>
         </aside>
     );
 }
