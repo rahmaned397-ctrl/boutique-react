@@ -1,32 +1,28 @@
-# React + TypeScript + Vite
+# Mini-boutique React
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Mini-boutique en React et TypeScript : catalogue, recherche, filtre par catégorie et panier.
 
-Currently, two official plugins are available:
+## Auteur
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Abdou Rahmane Diallo
 
-## React Compiler
+## Lancer le projet
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Comparaison des deux ateliers
+
+### Combien de fois écrivait-on afficherPanier() ou afficherCatalogue() ?
+
+Dans l’atelier 1 (partie 1) : 3 appels à afficherPanier() et 1 à afficherCatalogue(), qui était aussi donnée à deux écouteurs. Dans l’atelier 2 : aucun, React met l’écran à jour quand l’état change.
+
+### Quels fichiers sont identiques, et pourquoi ?
+
+types.ts, catalogue.ts, outils.ts et panier.ts. Ils contiennent des données et des calculs, sans manipulation de la page.
+
+### Un avantage et une difficulté
+
+Avantage : l’écran se met à jour automatiquement. Difficulté : transmettre les fonctions entre les composants avec les props.
