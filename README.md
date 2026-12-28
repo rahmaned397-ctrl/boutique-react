@@ -26,3 +26,7 @@ types.ts, catalogue.ts, outils.ts et panier.ts. Ils contiennent des données et 
 ### Un avantage et une difficulté
 
 Avantage : l’écran se met à jour automatiquement. Difficulté : transmettre les fonctions entre les composants avec les props.
+
+## Site en ligne
+
+https://rahmaned397-ctrl.github.io/boutique-react/
